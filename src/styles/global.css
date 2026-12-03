@@ -672,6 +672,8 @@ a:hover {
 .membership-hero :focus-visible { outline-color: #fff; }
 .hero.membership-video {
   display: grid;
+  gap: 3rem;
+  min-height: 0;
 }
 .video-header-page { position: relative; }
 .site-header.video-header {
@@ -680,26 +682,42 @@ a:hover {
   left: 50%;
   transform: translateX(-50%);
   z-index: 3;
-  border-bottom: 1px solid rgb(255 255 255 / 30%);
-  padding-block: 1rem;
+  border-bottom: 0;
+  padding-block: .5rem;
   color: #fff;
 }
 .video-header .brand-logo { width: clamp(8rem, 14vw, 11rem); }
 .video-header nav {
-  background: rgb(48 39 30 / 70%);
-  padding: .65rem 1rem;
-  border-radius: 3px;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  padding: .5rem 0;
+  text-shadow: 0 1px 4px rgb(0 0 0 / 50%);
   flex-wrap: wrap;
   justify-content: center;
 }
-.video-header .button { background: var(--gold); color: var(--ink); border-color: var(--gold); }
-.video-header .button:hover { background: #e7a7be; }
+.video-header .button {
+  background: transparent;
+  color: #fff;
+  border: 0;
+  padding: 0;
+  min-height: 2.75rem;
+}
+.video-header .button:hover { background: transparent; text-decoration: underline; }
 .video-header :focus-visible { outline-color: #fff; }
-.video-header-page .hero.membership-video { padding-top: 16rem; }
+.video-header .button { text-shadow: none; }
+.video-header-page .hero.membership-video { padding-block: 11rem 4rem; }
+.membership-video h1 { font-size: clamp(3rem, 5.5vw, 5rem); }
+.membership-video .hero-copy { padding-block: 1rem; }
+.membership-video .coaching-portrait { max-width: 390px; }
+.video-header-page .section-space { padding-block: 4.5rem; }
 @media(max-width:650px) {
   .site-header.video-header { top: 4.5rem; align-items: center; gap: .5rem; }
   .video-header nav { gap: .7rem 1rem; }
-  .video-header-page .hero.membership-video { padding-top: 24rem; }
+  .video-header-page .hero.membership-video { padding-block: 17rem 4rem; gap: 1.5rem; }
+  .membership-video .coaching-portrait { max-width: 290px; }
+  .video-header-page .section-space { padding-block: 3rem; }
 }
 .membership-video::after {
   background: linear-gradient(90deg, rgb(87 72 53 / 82%), rgb(105 91 71 / 48%));
@@ -724,7 +742,8 @@ a:hover {
   font-weight: 500;
   padding: .7rem 1rem;
   border-radius: 3px;
-  background: rgb(59 47 33 / 65%);
+  background: transparent;
+  text-shadow: 0 1px 4px rgb(0 0 0 / 50%);
 }
 .coaching-header :focus-visible { outline-color: #fff; }
 .coaching-intro {
