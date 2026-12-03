@@ -6,6 +6,9 @@ interface Props {
   description?: string;
   navigation?: { label: string; href: string }[];
   contactHref?: string;
+  homeStyle?: boolean;
+  videoHeader?: boolean;
+  contactLabel?: string;
 }
 const {
   title = site.name,
@@ -18,6 +21,9 @@ const {
     { label: 'Kind words', href: '#testimonials' },
   ],
   contactHref = site.secondaryCta.href,
+  homeStyle = false,
+  videoHeader = false,
+  contactLabel = site.secondaryCta.label,
 } = Astro.props;
 ---
 <!doctype html>
@@ -33,14 +39,14 @@ const {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
   </head>
-  <body>
+  <body class:list={{ 'coaching-home': homeStyle, 'video-header-page': videoHeader }}>
     <a class="skip-link" href="#main">Skip to content</a>
     <div class="draft-note">Design draft · Bracketed text and image spaces are placeholders.</div>
-    <header class="site-header wrap">
+    <header class:list={['site-header', 'wrap', { 'coaching-header': homeStyle, 'video-header': videoHeader }]}>
       <a class="brand-logo" href="/" aria-label="GG Empowers home"><img src={site.logo.src} alt={site.logo.alt} width="600" height="400" /></a>
       <nav aria-label="Main navigation">
         {navigation.map((item) => <a href={item.href}>{item.label}</a>)}
-        <a class="button small" href={contactHref}>{site.secondaryCta.label}</a>
+        {!homeStyle && <a class="button small" href={contactHref}>{contactLabel}</a>}
       </nav>
     </header>
     <slot />

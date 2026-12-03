@@ -1,0 +1,70 @@
+---
+import SocialLinks from '../components/SocialLinks.astro';
+import BackgroundVideo from '../components/BackgroundVideo.astro';
+import { gallery } from '../data/gallery';
+import { site } from '../data/site';
+import { events } from '../data/events';
+import { testimonials } from '../data/testimonials';
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+<SiteLayout homeStyle navigation={[
+  { label: 'Home', href: '/' },
+  { label: 'About Me', href: '#about' },
+  { label: 'Get In Touch', href: '#contact' },
+  { label: 'Healing Arts', href: '#offerings' },
+  { label: 'Coaching', href: '#coaching' },
+  { label: 'Somatic Dance', href: '/somatic-dance/' },
+]}>
+    <main id="main">
+      <section class="coaching-intro" aria-labelledby="hero-title">
+        <BackgroundVideo />
+        <div class="coaching-hero wrap">
+          <div class="hero-copy">
+            <h1 id="hero-title"><span>Your</span><span>Magnetic</span><span>Blueprint <small>™</small></span></h1>
+            <p class="intro">{site.hero.body}</p>
+          </div>
+          <figure class="coaching-portrait"><img src={site.aboutImage.src} srcset={site.aboutImage.srcSet} sizes="(max-width: 650px) 80vw, 460px" alt={site.aboutImage.alt} width="1200" height="800" fetchpriority="high" /></figure>
+        </div>
+        <div id="coaching" class="coaching-story wrap">
+          <h2>Master Your Energy to Unlock Your Potential in Your Relationships &amp; Career</h2>
+          <p>You are ready to show up confidently and speak your truth. But when overthinking takes over, it can feel easier to hold back, overextend yourself, and put your own needs last.</p>
+          <p>Make space to explore a different way forward.</p>
+          <h3>No more…</h3>
+          <ul>
+            <li>Keeping quiet when you know exactly where you stand</li>
+            <li>Playing small and second-guessing yourself</li>
+            <li>Denying yourself the luxuries and relationships you deeply desire</li>
+            <li>Knowing what you want but feeling unsure when it’s time to act</li>
+            <li>Questioning your worth and doubting your greatness</li>
+            <li>Holding yourself back because of fear of what others might think</li>
+            <li>Managing other people’s perceptions of you instead of trusting your intuition</li>
+          </ul>
+          <p>You’re ready to make this your Iconic Era.</p>
+          <div class="actions"><a class="button" href="#contact">Let’s connect</a><a class="text-link" href="/somatic-dance/membership/">Explore the dance membership</a></div>
+        </div>
+      </section>
+      <section id="about" class="about wrap section-space" aria-labelledby="about-title">
+        <figure class="about-visual">
+          {site.aboutImage.src ? <img src={site.aboutImage.src} srcset={site.aboutImage.srcSet} sizes="(max-width: 650px) 400px, 45vw" alt={site.aboutImage.alt} width="1200" height="800" loading="lazy" decoding="async" /> : <div class="image-placeholder"><span class="portrait-shape" aria-hidden="true"></span><span>[Your portrait or brand photograph]</span></div>}
+        </figure>
+        <div><p class="eyebrow">About GG Empowers</p><h2 id="about-title">{site.about.heading}</h2><p>{site.about.body}</p><p>{site.about.detail}</p><a class="text-link" href="#contact">Get to know GG Empowers</a></div>
+      </section>
+      <section id="offerings" class="offerings section-space" aria-labelledby="offerings-title">
+        <div class="wrap"><div class="section-heading"><p class="eyebrow">Offerings</p><h2 id="offerings-title">Explore your path to empowerment.</h2><p>[Introduce your offerings and help visitors find the right fit.]</p></div>
+          <div class="offering-grid">{site.offerings.map((offering, index) => <article class="offering-card"><img class="offering-image" src={site.offeringImages[index].src} alt={site.offeringImages[index].alt} width="1200" height="800" loading="lazy" decoding="async" /><h3>{offering.title}</h3><p>{offering.description}</p><a class="text-link" href={offering.href}>{offering.cta}</a></article>)}</div>
+        </div>
+      </section>
+      <section id="experiences" class="wrap section-space" aria-labelledby="experiences-title">
+        <div class="split-heading"><div><p class="eyebrow">Upcoming experiences</p><h2 id="experiences-title">Connect. Grow. Step into your power.</h2></div><p>[Introduce your upcoming events, gatherings, or experiences.]</p></div>
+        <img class="experience-image" src="/images/DSCF0884-1200.webp" alt="Portrait at an outdoor gathering at night." width="1200" height="800" loading="lazy" decoding="async" />
+        <div class="events">{events.length ? events.map((event) => <article class="event"><div class="event-date"><span class="eyebrow">Date & time</span><p>{event.dateLabel}</p></div><div><p class="event-location">{event.location}</p><h3>{event.title}</h3><p>{event.description}</p></div>{event.href ? <a class="button outline" href={event.href}>{event.linkLabel || 'View experience'}</a> : <span class="pending">[Registration link to be added]</span>}</article>) : <p class="empty-state">[Add confirmed upcoming experiences in src/data/events.ts.]</p>}</div>
+      </section>
+      <section id="testimonials" class="testimonials section-space" aria-labelledby="testimonials-title"><div class="wrap narrow"><p class="eyebrow">Testimonials & stories</p><h2 id="testimonials-title">Every voice holds power.</h2>{testimonials.length ? testimonials.map((item) => <figure class="quote"><blockquote><p>{item.quote}</p></blockquote><figcaption>{item.attribution}{item.context && <span> · {item.context}</span>}</figcaption></figure>) : <div class="quote-placeholder"><span aria-hidden="true">“</span><p>[Your approved testimonial or case study will appear here.]</p><small>No testimonials have been supplied.</small></div>}</div></section>
+      <section class="wrap section-space" aria-labelledby="gallery-title">
+        <div class="section-heading"><p class="eyebrow">GG Empowers</p><h2 id="gallery-title">Moments of expression.</h2></div>
+        <div class="photo-gallery">{gallery.map((photo) => <img src={photo.src} alt={photo.alt} width="1200" height="800" loading="lazy" decoding="async" />)}</div>
+        <p class="gallery-link"><a class="text-link" href="https://www.instagram.com/ggempowers/">Find @ggempowers on Instagram</a></p>
+      </section>
+      <section id="contact" class="contact section-space" aria-labelledby="contact-title"><div class="wrap contact-inner"><div><p class="eyebrow">Connect with GG Empowers</p><h2 id="contact-title">{site.contact.heading}</h2><p>{site.contact.body}</p></div><div class="contact-actions">{site.contact.email ? <a class="button light" href={`mailto:${site.contact.email}`}>Email GG Empowers</a> : <p class="contact-placeholder">[Your contact email goes here]</p>}<SocialLinks /></div></div></section>
+    </main>
+</SiteLayout>

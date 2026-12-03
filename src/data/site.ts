@@ -5,8 +5,8 @@ export const site = {
   logo: { src: '/images/gg-empowers-logo.webp', alt: 'GG Empowers' },
   description: '[Add a short description of GG Empowers, who you serve, and how you help.]',
   hero: {
-    heading: 'Step into your power. Make space for you.',
-    body: '[Introduce GG Empowers: who you support, what you offer, and the change you help people create.]',
+    heading: 'Your Magnetic Blueprint™',
+    body: 'A GG Empowers Transformational Coaching Program. Nervous System Based Confidence for High Achievers Who Struggle with Anxiety, Overthinking, and Perfectionism.',
   },
   primaryCta: { label: 'Explore offerings', href: '#offerings' },
   secondaryCta: { label: 'Get in touch', href: '#contact' },

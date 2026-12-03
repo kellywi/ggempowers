@@ -24,6 +24,8 @@ npm run preview
 
 ## Edit content
 
+The homepage now displays the Somatic Dance membership signup page. The same page remains available at `/somatic-dance/membership/`, using one source for both URLs. The previous coaching homepage is preserved at `/coaching/`. Edit membership content in `src/data/membership.ts`.
+
 The Somatic Dance landing page is at `/somatic-dance/` (`src/pages/somatic-dance.astro`). Edit its copy, session details, FAQs, image, and enquiry/booking link in `src/data/somatic-dance.ts`. Missing business information stays bracketed until confirmed; the CTA currently opens an email enquiry, not an event registration. Both pages share their header, fonts, metadata defaults, draft banner, and footer through `src/layouts/SiteLayout.astro`. Search indexing remains disabled in that layout while the pages contain draft content.
 
 - `src/data/site.ts`: brand text, hero, about, offerings, CTA labels/destinations, email, social links, and image paths.

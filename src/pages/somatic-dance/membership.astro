@@ -1,0 +1,68 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import SocialLinks from '../../components/SocialLinks.astro';
+import BackgroundVideo from '../../components/BackgroundVideo.astro';
+import { membership as m, stripeLink } from '../../data/membership';
+const checkout = m.enrollmentOpen ? stripeLink(m.checkoutUrl, 'buy.stripe.com') : undefined;
+const portal = stripeLink(m.portalUrl, 'billing.stripe.com');
+const navigation = [
+  { label: 'The practice', href: '#practice' },
+  { label: 'Live sessions', href: '#schedule' },
+  { label: 'Membership details', href: '#join' },
+  { label: 'FAQs', href: '#questions' },
+];
+---
+<SiteLayout videoHeader title="Virtual Somatic Dance Membership | GG Empowers" description="Explore GG Empowers’ $40 monthly virtual somatic dance membership with two live sessions each week." navigation={navigation} contactHref="#join" contactLabel="Join the membership">
+  <main id="main">
+    <section class="hero wrap membership-hero video-hero membership-video" aria-labelledby="membership-title">
+      <BackgroundVideo />
+      <div class="hero-copy">
+        <p class="eyebrow">Virtual Somatic Dance · GG Empowers</p>
+        <h1 id="membership-title">Make movement part of your month.</h1>
+        <p class="intro">Two live virtual somatic dance sessions every week. A monthly membership with space for you, wherever you are.</p>
+        <p class="membership-inline-price"><strong>{m.price}</strong> / {m.interval}</p>
+        <div class="actions"><a class="button" href="#join">Explore the membership</a><a class="text-link" href="#schedule">See the schedule</a></div>
+      </div>
+      <figure class="coaching-portrait"><img src="/images/DSCF6693-1200.webp" alt="Giselle smiling with iridescent gems in her hair beside a wooden railing." width="1200" height="800" fetchpriority="high" /></figure>
+    </section>
+    <section id="practice" class="offerings section-space" aria-labelledby="practice-title">
+      <div class="wrap"><div class="section-heading"><p class="eyebrow">The practice</p><h2 id="practice-title">Less performing. More exploring.</h2><p>{m.practice}</p></div>
+        <div class="offering-grid">{m.benefits.map((benefit) => <article class="offering-card"><h3>{benefit.title}</h3><p>{benefit.body}</p></article>)}</div>
+      </div>
+    </section>
+    <section class="about wrap section-space" aria-labelledby="for-you-title">
+      <figure class="about-visual"><img src="/images/image-1200.webp" alt="Woman moving outdoors with her hands raised." width="1200" height="800" loading="lazy" /></figure>
+      <div><p class="eyebrow">Who it’s for</p><h2 id="for-you-title">Find your way into movement.</h2><p>{m.audience}</p><h3>What to expect</h3><p>{m.expectations}</p><a class="text-link" href={m.enquiryUrl}>Ask Giselle a question</a></div>
+    </section>
+    <section id="schedule" class="testimonials section-space" aria-labelledby="schedule-title">
+      <div class="wrap"><div class="section-heading"><p class="eyebrow">Your weekly rhythm</p><h2 id="schedule-title">Two opportunities to show up for you.</h2><p>Live and virtual, twice a week.</p></div>
+        <div class="membership-schedule">{m.schedule.map((session) => <article><p class="eyebrow">{session.title}</p><h3>{session.time}</h3><p>{session.duration}</p><p>Online via Zoom</p></article>)}</div>
+      </div>
+    </section>
+    <section class="wrap section-space" aria-labelledby="reviews-title">
+      <div class="section-heading"><p class="eyebrow">Member voices</p><h2 id="reviews-title">In their own words.</h2></div>
+      {m.reviews.length ? <div class="offering-grid">{m.reviews.map((review) => <figure class="offering-card"><blockquote><p>{review.quote}</p></blockquote><figcaption>{review.attribution}</figcaption></figure>)}</div> : <p class="membership-note">[Approved reviews will appear here. No reviews have been supplied for this membership.]</p>}
+    </section>
+    <section id="join" class="offerings section-space" aria-labelledby="join-title">
+      <div class="wrap membership-join"><div><p class="eyebrow">Your membership</p><h2 id="join-title">Make space. Keep moving.</h2><p>{m.frequency}.</p><ol class="membership-steps"><li>Choose the monthly membership.</li><li>Register and pay securely through Stripe when enrollment opens.</li><li>Receive your session access instructions after confirmed payment.</li></ol><p>{m.accessInstructions}</p></div>
+        <div class="membership-price-card"><p class="eyebrow">{m.name}</p><p class="membership-price"><strong>{m.price}</strong><span> / {m.interval}</span></p><p>Recurring monthly membership.<br />Two live virtual sessions per week.</p><p class="membership-fineprint">{m.currencyNote}</p>
+          {checkout ? <><a class="button" href={checkout}>Join for {m.price} / month</a><p class="membership-fineprint">Continue to Stripe to register and authorize recurring monthly payments.</p></> : <><p class="enrollment-status">Enrollment is not open yet.</p><a class="button" href={m.enquiryUrl}>Ask about joining</a><p class="membership-fineprint">No payment is collected on this draft page.</p></>}
+          <a class="text-link" href="#manage">Manage or cancel a membership</a>
+        </div>
+      </div>
+    </section>
+    <section id="questions" class="wrap section-space dance-faq" aria-labelledby="questions-title">
+      <p class="eyebrow">Before you join</p><h2 id="questions-title">A little clarity.</h2>
+      <details><summary>What does the membership include?</summary><p>Two live virtual somatic dance sessions per week for {m.price} per month.</p></details>
+      <details><summary>How does monthly billing work?</summary><p>When enrollment opens, checkout will establish a recurring monthly subscription. Review the currency, taxes, billing terms, and cancellation policy before paying.</p></details>
+      <details><summary>How will I receive the Zoom links?</summary><p>{m.accessInstructions}</p></details>
+      <details><summary>What is the refund policy?</summary><p>{m.refundPolicy}</p></details>
+      <details><summary>Is this suitable for me?</summary><p>{m.audience}</p><p><a href={m.enquiryUrl}>Contact Giselle about participation or accessibility.</a></p></details>
+    </section>
+    <section id="manage" class="wrap membership-manage" aria-labelledby="manage-title">
+      <h2 id="manage-title">Your membership, in your hands.</h2><p>{m.cancellationPolicy}</p>
+      {portal ? <a class="button outline" href={portal}>Manage or cancel membership</a> : <p>For membership or cancellation questions, <a href={m.enquiryUrl}>email Giselle</a>. [Self-service subscription management will be available when enrollment opens.]</p>}
+    </section>
+    <section id="contact" class="contact section-space" aria-labelledby="contact-title"><div class="wrap contact-inner"><div><p class="eyebrow">Let’s connect</p><h2 id="contact-title">Questions before your first step?</h2><p>Contact Giselle about the virtual somatic dance membership.</p></div><div class="contact-actions"><a class="button light" href={m.enquiryUrl}>Email Giselle</a><SocialLinks /></div></div></section>
+  </main>
+</SiteLayout>
