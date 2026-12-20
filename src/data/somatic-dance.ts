@@ -13,7 +13,7 @@ export const dance = {
   details: [
     { label: 'When', value: '[Add confirmed dates, times, and time zone.]' },
     { label: 'Where', value: '[Add venue, accessibility information, or online format.]' },
-    { label: 'Duration', value: '[Add session length.]' },
+    { label: 'Duration', value: '1 hour per session' },
     { label: 'Price', value: '[Add price and what is included.]' },
   ],
   booking: { label: 'Ask about Somatic Dance', href: 'mailto:giselle@ggempowers.com?subject=Somatic%20Dance%20enquiry' },

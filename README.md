@@ -24,6 +24,8 @@ npm run preview
 
 ## Edit content
 
+Membership checkout now uses the supplied PayPal subscription link. The header, hero, and pricing buttons open the same PayPal plan; no embedded payment SDK is needed. `src/data/membership.ts` controls enrollment and checkout. The PayPal plan charges $40 USD monthly with no tax; Giselle handles the qualifying first-month waiver manually, so the page asks eligible members to contact her before checkout. Zoom links are emailed after registration; this code does not automate email delivery or change PayPal billing. Members can cancel through PayPal's Automatic Payments settings.
+
 The homepage now displays the Somatic Dance membership signup page. The same page remains available at `/somatic-dance/membership/`, using one source for both URLs. The previous coaching homepage is preserved at `/coaching/`. Edit membership content in `src/data/membership.ts`.
 
 The Somatic Dance landing page is at `/somatic-dance/` (`src/pages/somatic-dance.astro`). Edit its copy, session details, FAQs, image, and enquiry/booking link in `src/data/somatic-dance.ts`. Missing business information stays bracketed until confirmed; the CTA currently opens an email enquiry, not an event registration. Both pages share their header, fonts, metadata defaults, draft banner, and footer through `src/layouts/SiteLayout.astro`. Search indexing remains disabled in that layout while the pages contain draft content.

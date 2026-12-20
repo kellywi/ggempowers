@@ -2,9 +2,8 @@
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import SocialLinks from '../../components/SocialLinks.astro';
 import BackgroundVideo from '../../components/BackgroundVideo.astro';
-import { membership as m, stripeLink } from '../../data/membership';
-const checkout = m.enrollmentOpen ? stripeLink(m.checkoutUrl, 'buy.stripe.com') : undefined;
-const portal = stripeLink(m.portalUrl, 'billing.stripe.com');
+import { membership as m, paypalSubscriptionLink } from '../../data/membership';
+const checkout = m.enrollmentOpen ? paypalSubscriptionLink(m.checkoutUrl) : undefined;
 const navigation = [
   { label: 'The practice', href: '#practice' },
   { label: 'About Giselle', href: '#about' },
@@ -13,7 +12,7 @@ const navigation = [
   { label: 'FAQs', href: '#questions' },
 ];
 ---
-<SiteLayout videoHeader title="Virtual Somatic Dance Membership | GG Empowers" description="Explore GG Empowers’ $40 monthly virtual somatic dance membership with two live sessions each week." navigation={navigation} contactHref="#join" contactLabel="Join the membership">
+<SiteLayout videoHeader title="Virtual Somatic Dance Membership | GG Empowers" description="Explore GG Empowers’ $40 monthly virtual somatic dance membership with two live sessions each week." navigation={navigation} contactHref={checkout || "#join"} contactLabel="Join with PayPal">
   <main id="main">
     <section class="hero wrap membership-hero video-hero membership-video" aria-labelledby="membership-title">
       <BackgroundVideo />
@@ -24,7 +23,7 @@ const navigation = [
         <p class="membership-inline-price"><strong>{m.price}</strong> / {m.interval}</p>
         <p class="membership-offer">{m.introductoryOffer}</p>
         <p>Cancel anytime. No refunds.</p>
-        <div class="actions"><a class="button" href="#join">Explore the membership</a><a class="text-link" href="#schedule">See the schedule</a></div>
+        <div class="actions"><a class="button" href={checkout || "#join"}>{checkout ? "Join with PayPal" : "Explore the membership"}</a><a class="text-link" href="#schedule">See the schedule</a></div>
       </div>
       <figure class="coaching-portrait"><img src="/images/DSCF6693-1200.webp" alt="Giselle smiling with iridescent gems in her hair beside a wooden railing." width="1200" height="800" fetchpriority="high" /></figure>
     </section>
@@ -55,9 +54,9 @@ const navigation = [
       {m.reviews.length ? <div class="offering-grid">{m.reviews.map((review) => <figure class="offering-card"><blockquote><p>{review.quote}</p></blockquote><figcaption>{review.attribution}</figcaption></figure>)}</div> : <p class="membership-note">[Approved reviews will appear here. No reviews have been supplied for this membership.]</p>}
     </section>
     <section id="join" class="offerings section-space" aria-labelledby="join-title">
-      <div class="wrap membership-join"><div><p class="eyebrow">Your membership</p><h2 id="join-title">Make space. Keep moving.</h2><p>{m.frequency}.</p><ol class="membership-steps"><li>Choose the monthly membership.</li><li>Register and pay securely through Stripe when enrollment opens.</li><li>Receive your session access instructions after confirmed payment.</li></ol><p>{m.accessInstructions}</p></div>
+      <div class="wrap membership-join"><div><p class="eyebrow">Your membership</p><h2 id="join-title">Make space. Keep moving.</h2><p>{m.frequency}.</p><ol class="membership-steps"><li>Choose the monthly membership.</li><li>Register securely through PayPal and authorize the monthly subscription.</li><li>Receive your Zoom session link by email after registration.</li></ol><p>{m.accessInstructions}</p></div>
         <div class="membership-price-card"><p class="eyebrow">{m.name}</p><p class="membership-price"><strong>{m.price}</strong><span> / {m.interval}</span></p><p>Recurring monthly membership.<br />Two live virtual sessions per week.</p><p class="membership-fineprint">{m.currencyNote}</p>
-          {checkout ? <><a class="button" href={checkout}>Join for {m.price} / month</a><p class="membership-fineprint">Continue to Stripe to register and authorize recurring monthly payments.</p></> : <><p class="enrollment-status">Enrollment is not open yet.</p><a class="button" href={m.enquiryUrl}>Ask about joining</a><p class="membership-fineprint">No payment is collected on this draft page.</p></>}
+          {checkout ? <><a class="button" href={checkout}>Subscribe with PayPal · {m.price}/month</a><p class="membership-fineprint">Continue to PayPal to register and authorize $40 USD monthly payments. Contact Giselle before checkout if you qualify for the manual first-month waiver.</p></> : <><p class="enrollment-status">Enrollment is not open yet.</p><a class="button" href={m.enquiryUrl}>Ask about joining</a><p class="membership-fineprint">No payment is collected on this draft page.</p></>}
           <p class="membership-offer">{m.introductoryOffer}</p>
           <p class="membership-fineprint">Cancel anytime. No refunds.</p>
           <a class="text-link" href="#manage">Manage or cancel a membership</a>
@@ -68,14 +67,14 @@ const navigation = [
       <p class="eyebrow">Before you join</p><h2 id="questions-title">A little clarity.</h2>
       <details><summary>What does the membership include?</summary><p>Two live virtual somatic dance sessions per week for {m.price} per month.</p></details>
       <details><summary>How does the first-month-free offer work?</summary><p>{m.introductoryOffer}</p><p>Registrations on or after December 31, 2026, are $40 per month from the first month.</p></details>
-      <details><summary>How does monthly billing work?</summary><p>Your membership renews automatically at $40 per month after any qualifying free first month. Cancel anytime. No refunds. Review the currency, taxes, and billing terms at checkout.</p></details>
+      <details><summary>How does monthly billing work?</summary><p>PayPal checkout authorizes $40 USD per month with no tax. Any qualifying first-month fee waiver is arranged manually with Giselle before checkout. Cancel anytime. No refunds.</p></details>
       <details><summary>How will I receive the Zoom links?</summary><p>{m.accessInstructions}</p></details>
       <details><summary>What is the refund policy?</summary><p>{m.refundPolicy}</p></details>
       <details><summary>Is this suitable for me?</summary><p>{m.audience}</p><p><a href={m.enquiryUrl}>Contact Giselle about participation or accessibility.</a></p></details>
     </section>
     <section id="manage" class="wrap membership-manage" aria-labelledby="manage-title">
       <h2 id="manage-title">Your membership, in your hands.</h2><p>{m.cancellationPolicy}</p>
-      {portal ? <a class="button outline" href={portal}>Manage or cancel membership</a> : <p>For membership or cancellation questions, <a href={m.enquiryUrl}>email Giselle</a>. [Self-service subscription management will be available when enrollment opens.]</p>}
+      <p>To cancel in PayPal, sign in and open Settings → Payments → Automatic Payments. Select GG Empowers and choose Cancel. You can also <a href={m.enquiryUrl}>email Giselle for help</a>.</p>
     </section>
     <section id="contact" class="contact section-space" aria-labelledby="contact-title"><div class="wrap contact-inner"><div><p class="eyebrow">Let’s connect</p><h2 id="contact-title">Questions before your first step?</h2><p>Contact Giselle about the virtual somatic dance membership.</p></div><div class="contact-actions"><a class="button light" href={m.enquiryUrl}>Email Giselle</a><SocialLinks /></div></div></section>
   </main>

@@ -16,6 +16,13 @@ assert.ok(home.includes('Virtual Somatic Dance Membership | GG Empowers'), 'Memb
 assert.ok(home.includes('id="join"') && home.includes('$40'), 'Show membership signup and pricing');
 assert.ok(home.includes('id="hero-video"') && home.includes('aria-controls="hero-video"'), 'Membership hero includes the video and playback control');
 assert.ok(!home.includes('Your Magnetic'), 'Coaching no longer occupies the homepage');
+for (const path of ['index.html', 'somatic-dance/membership/index.html']) {
+  const page = readPage(path);
+  const paypalUrl = 'https://www.paypal.com/webapps/billing/plans/subscribe?plan_id=P-51006456B8406793HNJ6MDUQ';
+  assert.equal(page.split(`href="${paypalUrl}"`).length - 1, 3, `${path}: header, hero, and pricing must link to the supplied PayPal plan`);
+  assert.ok(!page.includes('Stripe') && !page.includes('Enrollment is not open yet.'), `${path}: remove obsolete checkout messaging`);
+  assert.ok(page.includes('waiver is not applied automatically'), `${path}: disclose the manual waiver before checkout`);
+}
 assert.ok(readPage('coaching/index.html').includes('id="hero-video"'), 'Preserve coaching page and video');
 assert.ok(readPage('somatic-dance/index.html').includes('href="/somatic-dance/membership/"'), 'Keep membership reachable from dance page');
 console.log('All four pages verified: homepage membership, pricing, anchors, draft metadata, and preserved coaching page.');

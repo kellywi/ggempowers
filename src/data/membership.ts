@@ -4,11 +4,9 @@ export const membership = {
   price: '$40',
   interval: 'month',
   frequency: 'Two live virtual sessions per week',
-  introductoryOffer: 'Register before December 31, 2026, and your first month is free. Then $40 per month, automatically billed until you cancel.',
-  // Confirm currency, policies, schedule, and automation before opening enrollment.
-  checkoutUrl: '',
-  portalUrl: '',
-  enrollmentOpen: false,
+  introductoryOffer: 'Register before December 31, 2026, to qualify for a first-month fee waiver handled personally by Giselle. PayPal checkout is set to $40 per month; the waiver is not applied automatically. Contact Giselle before checkout to arrange it.',
+  checkoutUrl: 'https://www.paypal.com/webapps/billing/plans/subscribe?plan_id=P-51006456B8406793HNJ6MDUQ',
+  enrollmentOpen: true,
   enquiryUrl: 'mailto:giselle@ggempowers.com?subject=Virtual%20Somatic%20Dance%20Membership',
   practice: 'The Somatic Activated Healing (SAH) Method is a wellness practice that uses movement, breathwork, meditation, and affirmation to facilitate emotional and physical well-being. It’s a “bottom-up” approach, focusing on the body and sensations as the entry point for self-discovery and healing, rather than thoughts and memories. This method aims to help individuals release emotional baggage, build nervous system resilience, and experience a deeper connection with their authentic selves.',
   about: [
@@ -27,22 +25,25 @@ export const membership = {
   soundMeditation: 'Utilizing the soothing sounds of singing bowls, chimes, drums, and her own voice, Giselle of GG Empowers combines her background in meditation with her training in music to expertly create a soundscape journey. She guides you to explore your inner world at new depths, in a way that is at once stimulating and restful.',
   soundInvitation: 'Experience bliss and unconditional self-love.',
   schedule: [
-    { title: 'Tuesday sessions', time: 'Every Tuesday · 10:00 a.m. Eastern', startsOn: '2026-12-22', startsLabel: 'December 22, 2026', duration: '[Session length]' },
-    { title: 'Thursday sessions', time: 'Every Thursday · 7:00 p.m. Eastern', startsOn: '2027-01-07', startsLabel: 'January 7, 2027', duration: '[Session length]' },
+    { title: 'Tuesday sessions', time: 'Every Tuesday · 10:00 a.m. Eastern', startsOn: '2026-12-22', startsLabel: 'December 22, 2026', duration: '1 hour' },
+    { title: 'Thursday sessions', time: 'Every Thursday · 7:00 p.m. Eastern', startsOn: '2027-01-07', startsLabel: 'January 7, 2027', duration: '1 hour' },
   ],
-  currencyNote: '[Billing currency and any applicable taxes to be confirmed.]',
+  currencyNote: 'Billed in USD. No tax.',
   cancellationPolicy: 'Cancel anytime. Your membership renews automatically at $40 per month until you cancel. No refunds.',
   refundPolicy: 'No refunds.',
-  accessInstructions: '[Confirm when the welcome email is sent and how members receive their Zoom links.]',
+  accessInstructions: 'Your Zoom session link will be emailed to you after registration. Please use an email address you check regularly when signing up. If you need help receiving your link, email giselle@ggempowers.com.',
   // Only approved reviews for this membership/practice, with permission to publish.
   reviews: [] as { quote: string; attribution: string }[],
 };
 
-// Fail closed: an HTTPS Stripe link alone must not open an unfinished membership.
-export function stripeLink(value: string, hostname: string): string | undefined {
+// Accept only the PayPal-hosted subscription checkout for this membership.
+export function paypalSubscriptionLink(value: string): string | undefined {
   try {
     const url = new URL(value);
-    return url.protocol === 'https:' && url.hostname === hostname && !url.username && !url.password
+    return url.protocol === 'https:' && url.hostname === 'www.paypal.com'
+      && url.pathname === '/webapps/billing/plans/subscribe'
+      && url.searchParams.get('plan_id') === 'P-51006456B8406793HNJ6MDUQ'
+      && !url.username && !url.password
       ? url.href : undefined;
   } catch { return undefined; }
 }
