@@ -1,0 +1,59 @@
+---
+import { newsletter as n } from '../data/newsletter';
+---
+<dialog id="newsletter-popup" aria-labelledby="newsletter-popup-title" data-delay={n.showDelayMs}>
+  <div class="newsletter-close"><form method="dialog"><button type="submit" aria-label="Close signup form" autofocus>Close ×</button></form></div>
+  <div class="newsletter-intro">
+    <p class="eyebrow">{n.kicker}</p>
+    <h2 id="newsletter-popup-title">{n.title}</h2>
+    {n.paragraphs.map(paragraph => <p>{paragraph}</p>)}
+  </div>
+  <p class="newsletter-direct"><a href={n.signupUrl} target="_blank" rel="noopener">Open the signup form in a new tab</a></p>
+  <iframe data-src={n.signupUrl} title="Join the GG Empowers community" width="640" height="900" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  <p class="newsletter-note">{n.note}</p>
+</dialog>
+<script>
+  const popup = document.querySelector<HTMLDialogElement>('#newsletter-popup');
+  const frame = popup?.querySelector<HTMLIFrameElement>('iframe');
+  if (popup && frame && typeof popup.showModal === 'function') {
+    let timer: number;
+    const open = () => {
+      if (popup.open || document.querySelector('dialog[open]')) return;
+      clearTimeout(timer);
+      // Contact Mailchimp only when someone actually sees the form.
+      if (!frame.src) frame.src = frame.dataset.src!;
+      popup.showModal();
+    };
+    document.querySelectorAll<HTMLAnchorElement>('[data-newsletter-signup]').forEach(link => {
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.setAttribute('aria-controls', popup.id);
+      link.addEventListener('click', event => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || document.querySelector('dialog[open]')) return;
+        event.preventDefault(); open();
+      });
+    });
+    timer = window.setTimeout(() => {
+      const editing = document.activeElement?.matches('input, textarea, select, [contenteditable="true"]');
+      if (matchMedia('(min-width: 769px)').matches && !document.hidden && !editing) open();
+    }, Number(popup.dataset.delay));
+    popup.addEventListener('click', event => {
+      const bounds = popup.getBoundingClientRect();
+      if (event.target === popup && (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom)) popup.close();
+    });
+  }
+</script>
+<style>
+  dialog { width: min(46rem, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); padding: 0; overflow-y: auto; background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: 1.5rem; box-shadow: 0 24px 80px rgb(37 11 8 / 35%); }
+  dialog::backdrop { background: rgb(37 11 8 / 75%); backdrop-filter: blur(4px); }
+  :global(html:has(#newsletter-popup[open])) { overflow: hidden; }
+  .newsletter-close { display: flex; justify-content: flex-end; position: sticky; top: 0; padding: .85rem 1rem; background: var(--paper); z-index: 1; }
+  button { min-height: 2.75rem; padding: .5rem 1rem; border: 1px solid var(--line); border-radius: 2rem; background: var(--paper); color: var(--burgundy); font: inherit; cursor: pointer; }
+  button:hover { background: var(--rose); }
+  .newsletter-intro { padding: .5rem clamp(1.25rem, 5vw, 3.25rem) 0; text-align: center; }
+  .eyebrow { color: var(--burgundy); font-size: .75rem; }
+  h2 { font-size: clamp(2.5rem, 6vw, 3.5rem); margin-bottom: 1rem; color: var(--burgundy); }
+  .newsletter-intro > p:not(.eyebrow) { font-size: .95rem; line-height: 1.75; }
+  .newsletter-direct, .newsletter-note { margin: 0; padding: 1rem 1.25rem; text-align: center; font-size: .8rem; }
+  iframe { display: block; width: calc(100% - 2rem); height: 900px; margin: 0 1rem; background: var(--paper); border: 1px solid var(--line); border-radius: 1rem; }
+  .newsletter-note { padding-bottom: 1.75rem; }
+</style>

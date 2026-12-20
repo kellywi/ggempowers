@@ -37,7 +37,7 @@ export const membership = {
   currencyNote: 'Billed in USD. No tax.',
   cancellationPolicy: 'Cancel anytime. Your membership renews automatically at $40 per month until you cancel. No refunds.',
   refundPolicy: 'No refunds.',
-  accessInstructions: 'Your Zoom session link will be emailed to you after registration. Please use an email address you check regularly when signing up. If you need help receiving your link, email giselle@ggempowers.com.',
+  accessInstructions: 'Shortly after registration, two separate Google Calendar invitations with the Zoom link will be emailed to you for your RSVP. Be sure to keep your RSVP current, as this is how GG Empowers will know to keep you updated on the sessions should any changes happen.',
 };
 
 // Accept only the PayPal-hosted subscription checkout for this membership.

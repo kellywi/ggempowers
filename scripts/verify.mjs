@@ -10,6 +10,8 @@ for (const path of ['index.html', 'coaching/index.html', 'somatic-dance/index.ht
     assert.ok(ids.includes(match[1]), `${path}: missing anchor ${match[1]}`);
   }
   assert.ok(html.includes('noindex, nofollow'), `${path}: keep draft indexing disabled`);
+  assert.ok(html.includes('id="newsletter-popup"') && html.includes('data-newsletter-signup'), `${path}: include newsletter dialog and manual trigger`);
+  assert.ok(html.includes('data-src="https://eepurl.com/iW34KY"') && !/<iframe[^>]*\ssrc="https:\/\/eepurl.com\/iW34KY"/.test(html), `${path}: Mailchimp loads only after opening signup`);
 }
 const home = readPage('index.html');
 assert.ok(home.includes('Virtual Somatic Dance Membership | GG Empowers'), 'Membership is the homepage');
