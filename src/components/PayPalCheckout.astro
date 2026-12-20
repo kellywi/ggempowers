@@ -1,0 +1,105 @@
+---
+import { membership as m } from '../data/membership';
+interface Props { checkoutUrl: string; }
+const { checkoutUrl } = Astro.props;
+---
+<dialog id="paypal-checkout" aria-labelledby="paypal-checkout-title" data-checkout={checkoutUrl} data-client-id={m.paypalClientId} data-plan-id={m.paypalPlanId}>
+  <form method="dialog" class="checkout-close"><button type="submit" autofocus>Close</button></form>
+  <p class="eyebrow">GG Empowers · Virtual Somatic Dance</p>
+  <h2 id="paypal-checkout-title">Subscribe to your practice.</h2>
+  <p><strong>$40 USD per month</strong> · Two one-hour sessions each week.<br />Cancel anytime. No refunds.</p>
+  <p class="checkout-offer">{m.introductoryOffer}</p>
+  <p id="paypal-checkout-status" role="status" aria-live="polite">Choose the PayPal button below to continue.</p>
+  <div id="paypal-subscription-button"></div>
+  <p class="checkout-fallback">Having trouble? <a href={checkoutUrl}>Continue on PayPal’s website</a>.</p>
+  <p class="checkout-fallback">{m.accessInstructions}</p>
+</dialog>
+<script>
+  type PayPalSdk = {
+    Buttons: (options: {
+      style: { shape: string; color: string; layout: string; label: string };
+      createSubscription: (data: unknown, actions: { subscription: { create: (options: { plan_id: string }) => Promise<string> } }) => Promise<string>;
+      onApprove: () => void;
+      onCancel: () => void;
+      onError: () => void;
+    }) => { render: (selector: string) => Promise<void> };
+  };
+  const dialog = document.querySelector<HTMLDialogElement>('#paypal-checkout');
+  const status = document.querySelector<HTMLElement>('#paypal-checkout-status');
+  const container = document.querySelector<HTMLElement>('#paypal-subscription-button');
+  if (dialog && status && container) {
+    const paypalWindow = window as typeof window & { paypal?: PayPalSdk };
+    let loading: Promise<void> | undefined;
+    let rendered = false;
+    const load = () => {
+      if (loading) return loading;
+      loading = new Promise<void>((resolve, reject) => {
+        if (paypalWindow.paypal) { resolve(); return; }
+        const script = document.createElement('script');
+        const params = new URLSearchParams({
+          'client-id': dialog.dataset.clientId!, vault: 'true', intent: 'subscription',
+          components: 'buttons', currency: 'USD',
+        });
+        script.src = `https://www.paypal.com/sdk/js?${params}`;
+        script.async = true;
+        const timeout = window.setTimeout(() => { script.remove(); reject(new Error('PayPal timed out')); }, 20000);
+        script.onload = () => { clearTimeout(timeout); resolve(); };
+        script.onerror = () => { clearTimeout(timeout); script.remove(); reject(new Error('PayPal could not load')); };
+        document.head.append(script);
+      }).catch((error) => { loading = undefined; throw error; });
+      return loading;
+    };
+    let preparing: Promise<void> | undefined;
+    const prepare = async () => {
+      if (rendered) return;
+      if (preparing) return preparing;
+      preparing = (async () => {
+        status.textContent = 'Loading secure PayPal checkout…';
+        try {
+          await load();
+          if (!paypalWindow.paypal) throw new Error('PayPal is unavailable');
+          container.replaceChildren();
+          await paypalWindow.paypal.Buttons({
+            style: { shape: 'rect', color: 'gold', layout: 'vertical', label: 'subscribe' },
+            createSubscription: (_data, actions) => actions.subscription.create({ plan_id: dialog.dataset.planId! }),
+            onApprove: () => {
+              // Approval in the browser does not verify payment or authorize Zoom access.
+              status.textContent = 'You completed the PayPal approval step. Check your PayPal account for subscription confirmation. Your Zoom link will be sent separately by email. For help, contact giselle@ggempowers.com.';
+              container.hidden = true;
+            },
+            onCancel: () => { status.textContent = 'PayPal checkout was closed. You can try again below when you’re ready.'; },
+            onError: () => { status.textContent = 'PayPal could not complete checkout. Please try again or use the link below to continue on PayPal’s website.'; },
+          }).render('#paypal-subscription-button');
+          rendered = true;
+          status.textContent = 'Choose the PayPal button below to open secure checkout. Available payment methods are shown by PayPal.';
+        } catch {
+          status.textContent = 'PayPal checkout could not load. Close and reopen this window to retry, or continue on PayPal’s website using the link below.';
+        } finally { preparing = undefined; }
+      })();
+      return preparing;
+    };
+    // Keep actual checkout URLs as progressive-enhancement fallbacks when JavaScript is unavailable.
+    document.querySelectorAll<HTMLAnchorElement>('a[href]').forEach((link) => {
+      if (link.href !== dialog.dataset.checkout || dialog.contains(link)) return;
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.setAttribute('aria-controls', dialog.id);
+      link.addEventListener('click', (event) => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        if (typeof dialog.showModal !== 'function') return;
+        event.preventDefault();
+        dialog.showModal();
+        void prepare();
+      });
+    });
+  }
+</script>
+<style>
+  dialog { width: min(34rem, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); overflow-y: auto; border: 1px solid var(--line); border-radius: 1rem; background: var(--paper); color: var(--ink); padding: clamp(1.5rem, 4vw, 2.5rem); box-shadow: 0 24px 80px rgb(37 11 8 / 30%); }
+  dialog::backdrop { background: rgb(37 11 8 / 65%); }
+  h2 { font-size: clamp(2rem, 5vw, 3rem); color: var(--burgundy); }
+  .checkout-close { display: flex; justify-content: flex-end; margin-bottom: 1rem; }
+  .checkout-close button { background: transparent; color: var(--burgundy); border: 1px solid var(--line); border-radius: 999px; padding: .6rem 1rem; min-height: 2.75rem; font: inherit; cursor: pointer; }
+  .checkout-offer, .checkout-fallback { font-size: .85rem; }
+  #paypal-checkout-status { font-size: .9rem; }
+  #paypal-subscription-button { margin-block: 1.25rem; min-height: 3rem; }
+</style>

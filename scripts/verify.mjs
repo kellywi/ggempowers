@@ -19,7 +19,9 @@ assert.ok(!home.includes('Your Magnetic'), 'Coaching no longer occupies the home
 for (const path of ['index.html', 'somatic-dance/membership/index.html']) {
   const page = readPage(path);
   const paypalUrl = 'https://www.paypal.com/webapps/billing/plans/subscribe?plan_id=P-51006456B8406793HNJ6MDUQ';
-  assert.equal(page.split(`href="${paypalUrl}"`).length - 1, 3, `${path}: header, hero, and pricing must link to the supplied PayPal plan`);
+  assert.equal(page.split(`href="${paypalUrl}"`).length - 1, 4, `${path}: three signup triggers and the dialog fallback must use the supplied PayPal plan`);
+  assert.ok(page.includes('<dialog') && page.includes('id="paypal-checkout"'), `${path}: include the shared checkout overlay`);
+  assert.ok(page.includes('data-plan-id="P-51006456B8406793HNJ6MDUQ"'), `${path}: use the supplied subscription plan`);
   assert.ok(!page.includes('Stripe') && !page.includes('Enrollment is not open yet.'), `${path}: remove obsolete checkout messaging`);
   assert.ok(page.includes('waiver is not applied automatically'), `${path}: disclose the manual waiver before checkout`);
 }

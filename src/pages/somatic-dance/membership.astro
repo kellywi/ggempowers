@@ -3,6 +3,7 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 import SocialLinks from '../../components/SocialLinks.astro';
 import BackgroundVideo from '../../components/BackgroundVideo.astro';
 import BenefitsCarousel from '../../components/BenefitsCarousel.astro';
+import PayPalCheckout from '../../components/PayPalCheckout.astro';
 import { membership as m, paypalSubscriptionLink } from '../../data/membership';
 const checkout = m.enrollmentOpen ? paypalSubscriptionLink(m.checkoutUrl) : undefined;
 const navigation = [
@@ -80,4 +81,5 @@ const navigation = [
     </section>
     <section id="contact" class="contact section-space" aria-labelledby="contact-title"><div class="wrap contact-inner"><div><p class="eyebrow">Let’s connect</p><h2 id="contact-title">Questions before your first step?</h2><p>Contact Giselle about the virtual somatic dance membership.</p></div><div class="contact-actions"><a class="button light" href={m.enquiryUrl}>Email Giselle</a><SocialLinks /></div></div></section>
   </main>
+  {checkout && <PayPalCheckout checkoutUrl={checkout} />}
 </SiteLayout>

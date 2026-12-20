@@ -6,6 +6,9 @@ export const membership = {
   frequency: 'Two live virtual sessions per week',
   introductoryOffer: 'Register before December 31, 2026, to qualify for a first-month fee waiver handled personally by Giselle. PayPal checkout is set to $40 per month; the waiver is not applied automatically. Contact Giselle before checkout to arrange it.',
   checkoutUrl: 'https://www.paypal.com/webapps/billing/plans/subscribe?plan_id=P-51006456B8406793HNJ6MDUQ',
+  // PayPal client IDs are public identifiers; never add a client secret here.
+  paypalClientId: 'AdBhkWxyw6IwXNjPRGY95gFFDg-9tMXK9UKKLJoOQX7ZfY2YHFJY9GH2DePJadnqwSZKzrB3tHfS5TZz',
+  paypalPlanId: 'P-51006456B8406793HNJ6MDUQ',
   enrollmentOpen: true,
   enquiryUrl: 'mailto:giselle@ggempowers.com?subject=Virtual%20Somatic%20Dance%20Membership',
   practice: 'The Somatic Activated Healing (SAH) Method is a wellness practice that uses movement, breathwork, meditation, and affirmation to facilitate emotional and physical well-being. It’s a “bottom-up” approach, focusing on the body and sensations as the entry point for self-discovery and healing, rather than thoughts and memories. This method aims to help individuals release emotional baggage, build nervous system resilience, and experience a deeper connection with their authentic selves.',
