@@ -1,0 +1,119 @@
+---
+interface Props { benefits: { title: string; body: string }[]; }
+const { benefits } = Astro.props;
+---
+{benefits.length > 0 && <div class="benefits-carousel" style={`--duration: ${Math.max(24, benefits.length * 9)}s`}>
+  <div class="benefits-viewport" role="region" aria-label="Benefits of the practice. Use arrow keys to move cards, or Space to toggle automatic movement." tabindex="0">
+    <div class="benefits-track">
+      <div class="benefits-group">
+        {benefits.map((benefit) => <article class="offering-card"><h3>{benefit.title}</h3><p>{benefit.body}</p></article>)}
+      </div>
+      <div class="benefits-group benefits-copy" aria-hidden="true" inert>
+        {benefits.map((benefit) => <article class="offering-card"><h3>{benefit.title}</h3><p>{benefit.body}</p></article>)}
+      </div>
+    </div>
+  </div>
+</div>}
+<script>
+  document.querySelectorAll<HTMLElement>('.benefits-carousel').forEach((carousel) => {
+    const viewport = carousel.querySelector<HTMLElement>('.benefits-viewport');
+    const track = carousel.querySelector<HTMLElement>('.benefits-track');
+    const group = carousel.querySelector<HTMLElement>('.benefits-group');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (!viewport || !track || !group) return;
+    let lastX: number | undefined;
+    let hoverDirection = 0;
+    let hoverFrame = 0;
+    let hoverTime = 0;
+    // Scrub the existing CSS animation; no second animation or drag library needed.
+    const moveBy = (pixels: number) => {
+      const animation = track.getAnimations()[0];
+      const duration = Number(animation?.effect?.getTiming().duration);
+      if (!animation || !duration || !group.offsetWidth) return;
+      const next = Number(animation.currentTime ?? 0) + pixels / group.offsetWidth * duration;
+      animation.currentTime = ((next % duration) + duration) % duration;
+    };
+    const step = () => {
+      const card = group.querySelector<HTMLElement>('article');
+      return (card?.offsetWidth ?? viewport.clientWidth) + parseFloat(getComputedStyle(group).gap);
+    };
+    const steer = (time: number) => {
+      const elapsed = hoverTime ? Math.min(time - hoverTime, 50) : 0;
+      hoverTime = time;
+      if (carousel.dataset.paused !== 'true' && lastX === undefined
+        && !reducedMotion.matches && !viewport.matches(':focus-visible') && !document.hidden) {
+        moveBy(hoverDirection * elapsed * .09);
+      }
+      hoverFrame = requestAnimationFrame(steer);
+    };
+    const stopSteering = () => {
+      cancelAnimationFrame(hoverFrame);
+      hoverFrame = 0;
+      hoverTime = 0;
+    };
+    const setHoverDirection = (event: PointerEvent) => {
+      if (event.pointerType !== 'mouse' || reducedMotion.matches) return;
+      const bounds = viewport.getBoundingClientRect();
+      hoverDirection = event.clientX < bounds.left + bounds.width / 2 ? -1 : 1;
+      if (!hoverFrame) hoverFrame = requestAnimationFrame(steer);
+    };
+    const sync = () => {
+      carousel.dataset.animated = String(!reducedMotion.matches);
+      if (reducedMotion.matches) stopSteering();
+    };
+    viewport.addEventListener('pointerdown', (event) => {
+      if (reducedMotion.matches || !event.isPrimary || event.button !== 0) return;
+      lastX = event.clientX;
+      viewport.setPointerCapture(event.pointerId);
+      carousel.dataset.dragging = 'true';
+    });
+    viewport.addEventListener('pointermove', (event) => {
+      if (lastX === undefined) { setHoverDirection(event); return; }
+      moveBy(event.clientX - lastX);
+      lastX = event.clientX;
+    });
+    viewport.addEventListener('pointerenter', setHoverDirection);
+    viewport.addEventListener('pointerleave', stopSteering);
+    const endDrag = () => { lastX = undefined; delete carousel.dataset.dragging; };
+    viewport.addEventListener('pointerup', endDrag);
+    viewport.addEventListener('pointercancel', endDrag);
+    viewport.addEventListener('lostpointercapture', endDrag);
+    viewport.addEventListener('keydown', (event) => {
+      if (!reducedMotion.matches && event.key === ' ') {
+        event.preventDefault();
+        if (!event.repeat) carousel.dataset.paused = String(carousel.dataset.paused !== 'true');
+        return;
+      }
+      if (reducedMotion.matches || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+      event.preventDefault();
+      moveBy((event.key === 'ArrowLeft' ? 1 : -1) * step());
+    });
+    reducedMotion.addEventListener('change', sync);
+    sync();
+  });
+</script>
+<style>
+  .benefits-viewport { overflow-x: auto; padding: .4rem; }
+  .benefits-track { display: flex; width: max-content; }
+  .benefits-group { display: flex; align-items: stretch; gap: 1.25rem; padding-right: 1.25rem; }
+  .benefits-group .offering-card { width: clamp(17rem, 30vw, 23rem); flex-shrink: 0; background: var(--paper); }
+  .benefits-group h3 { font-size: 2rem; }
+  .benefits-copy { display: none; }
+  [data-animated='true'] .benefits-viewport { overflow: hidden; cursor: grab; touch-action: pan-y pinch-zoom; }
+  [data-dragging='true'] .benefits-viewport { cursor: grabbing; user-select: none; }
+  [data-animated='true'] .benefits-copy { display: flex; }
+  [data-animated='true'] .benefits-track { animation: drift-right var(--duration) linear infinite; }
+  [data-paused='true'] .benefits-track,
+  [data-dragging='true'] .benefits-track,
+  .benefits-viewport:focus-visible .benefits-track { animation-play-state: paused; }
+  @media (hover: hover) {
+    .benefits-viewport:hover .benefits-track { animation-play-state: paused; }
+  }
+  @keyframes drift-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+  @media (prefers-reduced-motion: reduce) {
+    .benefits-track { width: 100%; animation: none !important; }
+    .benefits-group { flex-wrap: wrap; width: 100%; padding-right: 0; }
+    .benefits-group .offering-card { flex: 1 1 17rem; width: auto; }
+    .benefits-copy { display: none !important; }
+  }
+</style>

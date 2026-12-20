@@ -1,13 +1,22 @@
 :root {
-  --paper:#f5efe6;
-  --ink:#30271e;
-  --muted:#6b5a49;
-  --gold:#f2bfd1;
-  --gold-dark:#795262;
-  --blue:#ede5d9;
-  --rose:#e8ded0;
-  --line:#cfc0af;
-  font-family:'Poppins',sans-serif;
+  /* Working specifications from GG Empowers LLC — Visual Brand Kit.pdf. */
+  --espresso: #250B08;
+  --burgundy: #5A1F15;
+  --cream: #FAF7F2;
+  --gold: #CE9055;
+  --sand: #E8E0D8;
+  --earth: #6E5342;
+  --red: #E6322B;
+  --pink: #E83E8C;
+  --blush: #F6C7D8;
+  --paper: var(--cream);
+  --ink: var(--espresso);
+  --muted: var(--earth);
+  --gold-dark: var(--burgundy);
+  --surface: #F1ECE7;
+  --rose: #F4E9EB;
+  --line: rgb(90 31 21 / 28%);
+  font-family:'Montserrat',sans-serif;
   color:var(--ink);
   background:var(--paper);
   font-synthesis:none;
@@ -38,7 +47,7 @@ p {
 }
 h1,h2,h3,.wordmark {
   font-family:'Cormorant Garamond',Georgia,serif;
-  font-weight:500;
+  font-weight:600;
 }
 h1,h2,h3 {
   margin:0;
@@ -113,10 +122,10 @@ h3 {
   justify-content:center;
   min-height:3.5rem;
   padding:1rem 1.6rem;
-  background:var(--ink);
+  background:var(--burgundy);
   color:var(--paper);
-  border:1px solid var(--ink);
-  border-radius:3px;
+  border:1px solid var(--burgundy);
+  border-radius:999px;
   font-size:.85rem;
   font-weight:500;
   text-decoration:none;
@@ -124,7 +133,7 @@ h3 {
   transition:background .2s;
 }
 .button:hover {
-  background:#635140;
+  background:var(--espresso);
 }
 .button.small {
   min-height:2.8rem;
@@ -176,7 +185,7 @@ h3 {
   border-radius:48% 48% 3px 3px;
 }
 .image-placeholder {
-  background:linear-gradient(145deg,#d8c8b5,#c2ad99 45%,#9d8670);
+  background:linear-gradient(145deg,var(--cream),var(--sand) 45%,var(--earth));
   display:flex;
   flex-direction:column;
   align-items:center;
@@ -234,7 +243,7 @@ h3 {
   margin-bottom:1.5rem;
 }
 .offerings {
-  background:var(--blue);
+  background:var(--surface);
 }
 .section-heading {
   max-width:40rem;
@@ -585,7 +594,7 @@ a:hover {
   align-items: center;
   min-height: 42rem;
   padding-block: 7rem;
-  color: #fff;
+  color: var(--cream);
 }
 .hero-backdrop {
   position: absolute;
@@ -606,23 +615,23 @@ a:hover {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(90deg, rgb(30 23 14 / 65%), rgb(30 23 14 / 25%));
+  background: linear-gradient(90deg, rgb(37 11 8 / 75%), rgb(90 31 21 / 40%));
 }
 .video-hero h1 { max-width: 55rem; }
-.video-hero .intro { color: #fff; }
+.video-hero .intro { color: var(--cream); }
 .video-hero .button { background: var(--gold); color: var(--ink); border-color: var(--gold); }
 .button.light:hover,
-.video-hero .button:hover { background: #e7a7be; color: var(--ink); }
+.video-hero .button:hover { background: var(--blush); color: var(--ink); }
 .video-hero :focus-visible { outline-color: var(--gold); }
 .video-toggle {
   position: absolute;
   right: 1.5rem;
   bottom: 1.5rem;
   padding: .7rem 1rem;
-  border: 1px solid #fff;
+  border: 1px solid var(--gold);
   border-radius: 3px;
   background: var(--ink);
-  color: #fff;
+  color: var(--cream);
   font: inherit;
   font-size: .85rem;
   cursor: pointer;
@@ -657,19 +666,19 @@ a:hover {
 /* The dance pages use the same taupe and pink palette as the homepage. */
 .dance-hero,
 .membership-hero {
-  background: #746452;
-  color: #fff;
+  background: var(--burgundy);
+  color: var(--cream);
   width: 100%;
   padding-inline: max(1.5rem, calc((100vw - 1200px) / 2));
 }
 .dance-hero .intro,
-.membership-hero .intro { color: #fff; }
+.membership-hero .intro { color: var(--cream); }
 .dance-hero .button,
 .membership-hero .button { background: var(--gold); color: var(--ink); border-color: var(--gold); }
 .dance-hero .button:hover,
-.membership-hero .button:hover { background: #e7a7be; }
+.membership-hero .button:hover { background: var(--blush); }
 .dance-hero :focus-visible,
-.membership-hero :focus-visible { outline-color: #fff; }
+.membership-hero :focus-visible { outline-color: var(--cream); }
 .hero.membership-video {
   display: grid;
   gap: 3rem;
@@ -684,7 +693,7 @@ a:hover {
   z-index: 3;
   border-bottom: 0;
   padding-block: .5rem;
-  color: #fff;
+  color: var(--cream);
 }
 .video-header .brand-logo { width: clamp(8rem, 14vw, 11rem); }
 .video-header nav {
@@ -699,13 +708,13 @@ a:hover {
 }
 .video-header .button {
   background: transparent;
-  color: #fff;
+  color: var(--cream);
   border: 0;
   padding: 0;
   min-height: 2.75rem;
 }
 .video-header .button:hover { background: transparent; text-decoration: underline; }
-.video-header :focus-visible { outline-color: #fff; }
+.video-header :focus-visible { outline-color: var(--cream); }
 .video-header .button { text-shadow: none; }
 .video-header-page .hero.membership-video { padding-block: 11rem 4rem; }
 .membership-video h1 { font-size: clamp(3rem, 5.5vw, 5rem); }
@@ -720,7 +729,7 @@ a:hover {
   .video-header-page .section-space { padding-block: 3rem; }
 }
 .membership-video::after {
-  background: linear-gradient(90deg, rgb(87 72 53 / 82%), rgb(105 91 71 / 48%));
+  background: linear-gradient(90deg, rgb(37 11 8 / 85%), rgb(90 31 21 / 54%));
 }
 .coaching-header {
   position: absolute;
@@ -736,7 +745,7 @@ a:hover {
 .coaching-header nav {
   justify-content: center;
   flex-wrap: wrap;
-  color: #fff;
+  color: var(--cream);
   gap: 1.5rem;
   font-size: .85rem;
   font-weight: 500;
@@ -745,13 +754,13 @@ a:hover {
   background: transparent;
   text-shadow: 0 1px 4px rgb(0 0 0 / 50%);
 }
-.coaching-header :focus-visible { outline-color: #fff; }
+.coaching-header :focus-visible { outline-color: var(--cream); }
 .coaching-intro {
   position: relative;
   isolation: isolate;
-  color: #fff;
+  color: var(--cream);
   padding: 9rem 0 5rem;
-  background: #81715d;
+  background: var(--espresso);
 }
 .coaching-intro .hero-backdrop { z-index: -2; }
 .coaching-intro::after {
@@ -759,7 +768,7 @@ a:hover {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(90deg, rgb(87 72 53 / 82%), rgb(105 91 71 / 72%));
+  background: linear-gradient(90deg, rgb(37 11 8 / 86%), rgb(90 31 21 / 74%));
 }
 .coaching-hero {
   display: grid;
@@ -772,16 +781,16 @@ a:hover {
 .coaching-hero h1 { font-size: clamp(3.6rem, 6.4vw, 6rem); font-weight: 400; line-height: 1.04; letter-spacing: -.015em; }
 .coaching-hero h1 > span { display: block; }
 .coaching-hero h1 small { font-size: .48em; vertical-align: super; }
-.coaching-hero .intro { margin-top: 1.5rem; max-width: 32rem; font-weight: 500; color: #fff; line-height: 1.8; }
+.coaching-hero .intro { margin-top: 1.5rem; max-width: 32rem; font-weight: 500; color: var(--cream); line-height: 1.8; }
 .coaching-portrait { width: 100%; max-width: 460px; justify-self: center; }
 .coaching-portrait img { width: 100%; height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; object-position: 65% center; }
 .coaching-story { max-width: 1100px; padding-top: 4rem; padding-bottom: 1rem; text-align: center; text-shadow: 0 1px 4px rgb(0 0 0 / 35%); }
-.coaching-story h2 { font-family: 'Poppins', sans-serif; font-size: 1rem; font-weight: 600; line-height: 1.7; letter-spacing: normal; margin-bottom: 1.5rem; }
+.coaching-story h2 { font-family: 'Montserrat', sans-serif; font-size: 1rem; font-weight: 600; line-height: 1.7; letter-spacing: normal; margin-bottom: 1.5rem; }
 .coaching-story p { font-size: 1rem; }
-.coaching-story h3 { font: 600 1rem 'Poppins', sans-serif; text-transform: uppercase; margin-top: 2rem; }
+.coaching-story h3 { font: 600 1rem 'Montserrat', sans-serif; text-transform: uppercase; margin-top: 2rem; }
 .coaching-story ul { list-style: none; padding: 0; line-height: 1.7; margin: 1rem auto 2rem; max-width: 52rem; }
 .coaching-story li { margin-bottom: .4rem; }
-.coaching-story li::before { content: '×'; color: #ffadd0; font-size: 1.4rem; padding-right: .5rem; font-weight: 600; }
+.coaching-story li::before { content: '×'; color: var(--blush); font-size: 1.4rem; padding-right: .5rem; font-weight: 600; }
 .coaching-story .actions { justify-content: center; text-shadow: none; }
 .coaching-story .button { background: var(--paper); color: var(--ink); border-color: var(--paper); }
 .coaching-intro .video-toggle { bottom: 1rem; }
@@ -846,6 +855,58 @@ a:hover {
   .photo-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
   .experience-image { aspect-ratio: 4 / 3; }
 }
+/* Refined web palette: ivory surfaces, burgundy hierarchy, restrained blush accents. */
+.brand-script {
+  font-family: 'Parisienne', cursive;
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  line-height: 1.3;
+  color: var(--cream);
+  margin-bottom: 1rem;
+}
+.eyebrow { letter-spacing: .18em; }
+.membership-video h1 { font-weight: 600; }
+.membership-video .eyebrow { color: var(--cream); }
+.video-header .brand-logo { padding: .5rem; }
+.coaching-portrait { position: relative; padding: .65rem; }
+.coaching-portrait::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgb(250 247 242 / 35%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.membership-video .button { background: var(--cream); border-color: var(--cream); color: var(--burgundy); }
+.membership-video .button:hover { background: var(--rose); border-color: var(--rose); }
+.membership-inline-price { color: var(--cream); }
+#practice.offerings { background: var(--surface); color: var(--ink); }
+#practice .section-heading { max-width: 50rem; }
+#practice .section-heading .eyebrow { color: var(--burgundy); }
+#practice :focus-visible { outline-color: var(--burgundy); }
+.offering-card { color: var(--ink); background: var(--paper); border-radius: .75rem; border-color: var(--line); }
+.offering-card h3 { color: var(--burgundy); font-weight: 600; }
+.about h2 { color: var(--burgundy); }
+.about-visual { border-radius: 1rem; }
+.about-visual > img { border-radius: .75rem; }
+.sound-invitation { font-family: 'Parisienne', cursive; font-size: 2.2rem; color: var(--burgundy); }
+#schedule.testimonials { background: var(--rose); color: var(--ink); }
+#schedule .eyebrow { color: var(--burgundy); }
+.membership-schedule article { color: var(--ink); border: 1px solid var(--line); border-radius: .75rem; }
+#schedule .membership-schedule article .eyebrow { color: var(--burgundy); }
+.membership-schedule h3 { color: var(--burgundy); }
+#schedule .membership-note { color: var(--muted); }
+#join.offerings { background: var(--surface); }
+.membership-price-card { border-radius: 1rem; border: 1px solid var(--burgundy); border-top: 4px solid var(--burgundy); box-shadow: 0 12px 32px rgb(37 11 8 / 5%); }
+.membership-price strong { color: var(--burgundy); font-weight: 600; }
+.membership-fineprint { color: var(--earth); }
+.session-features li::before { color: var(--burgundy); }
+.contact { background: var(--burgundy); color: var(--cream); }
+.contact .eyebrow { color: var(--cream); }
+.contact .button.light { background: var(--cream); border-color: var(--cream); color: var(--burgundy); }
+.contact .button.light:hover { background: var(--sand); }
+.site-footer { background: var(--espresso); color: var(--cream); width: 100%; padding-inline: 1.5rem; }
+.site-footer :focus-visible { outline-color: var(--gold); }
+.social-link:hover { color: var(--cream); background: rgb(236 207 177 / 12%); }
 @media(prefers-reduced-motion:reduce) {
   html {
     scroll-behavior:auto;
