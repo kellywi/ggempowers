@@ -1,0 +1,30 @@
+<video id="about-video" autoplay muted loop playsinline controls preload="none" poster="/images/about-dscf3289.webp" data-src="/videos/about-dscf3289.mp4" width="1440" height="810" aria-label="Giselle guiding an outdoor group practice.">
+  <a href="/videos/about-dscf3289.mp4">Watch Giselle guiding an outdoor group practice.</a>
+</video>
+<script>
+  const video = document.querySelector<HTMLVideoElement>('#about-video');
+  if (video) {
+    const preference = matchMedia('(prefers-reduced-motion: reduce)');
+    let visible = false;
+    video.muted = true;
+    video.autoplay = !preference.matches;
+    const play = async () => {
+      try { await video.play(); } catch { /* Native controls remain if autoplay is blocked. */ }
+    };
+    const observer = new IntersectionObserver(entries => {
+      visible = entries[0].isIntersecting;
+      if (!visible) { video.pause(); return; }
+      video.src ||= video.dataset.src!;
+      if (!preference.matches) void play();
+    }, { threshold: .15 });
+    observer.observe(video);
+    preference.addEventListener('change', () => {
+      video.autoplay = !preference.matches;
+      if (preference.matches) video.pause();
+      else if (visible) void play();
+    });
+  }
+</script>
+<style>
+  video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; margin-top: -1.5rem; border-radius: .75rem; background: var(--espresso); color: var(--cream); color-scheme: dark; }
+</style>
