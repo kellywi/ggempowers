@@ -38,8 +38,6 @@ export const membership = {
   cancellationPolicy: 'Cancel anytime. Your membership renews automatically at $40 per month until you cancel. No refunds.',
   refundPolicy: 'No refunds.',
   accessInstructions: 'Your Zoom session link will be emailed to you after registration. Please use an email address you check regularly when signing up. If you need help receiving your link, email giselle@ggempowers.com.',
-  // Only approved reviews for this membership/practice, with permission to publish.
-  reviews: [] as { quote: string; attribution: string }[],
 };
 
 // Accept only the PayPal-hosted subscription checkout for this membership.

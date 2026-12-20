@@ -4,6 +4,7 @@ import SocialLinks from '../../components/SocialLinks.astro';
 import BackgroundVideo from '../../components/BackgroundVideo.astro';
 import BenefitsCarousel from '../../components/BenefitsCarousel.astro';
 import PayPalCheckout from '../../components/PayPalCheckout.astro';
+import MemberVoices from '../../components/MemberVoices.astro';
 import { membership as m, paypalSubscriptionLink } from '../../data/membership';
 const checkout = m.enrollmentOpen ? paypalSubscriptionLink(m.checkoutUrl) : undefined;
 const navigation = [
@@ -52,10 +53,7 @@ const navigation = [
         <p class="membership-note">Times are in Eastern Time (EST at launch). Tuesday sessions begin December 22; the full twice-weekly schedule begins January 7.</p>
       </div>
     </section>
-    <section class="wrap section-space" aria-labelledby="reviews-title">
-      <div class="section-heading"><p class="eyebrow">Member voices</p><h2 id="reviews-title">In their own words.</h2></div>
-      {m.reviews.length ? <div class="offering-grid">{m.reviews.map((review) => <figure class="offering-card"><blockquote><p>{review.quote}</p></blockquote><figcaption>{review.attribution}</figcaption></figure>)}</div> : <p class="membership-note">[Approved reviews will appear here. No reviews have been supplied for this membership.]</p>}
-    </section>
+    <MemberVoices />
     <section id="join" class="offerings section-space" aria-labelledby="join-title">
       <div class="wrap membership-join"><div><p class="eyebrow">Your membership</p><h2 id="join-title">Make space. Keep moving.</h2><p>{m.frequency}.</p><ol class="membership-steps"><li>Choose the monthly membership.</li><li>Register securely through PayPal and authorize the monthly subscription.</li><li>Receive your Zoom session link by email after registration.</li></ol><p>{m.accessInstructions}</p></div>
         <div class="membership-price-card"><p class="eyebrow">{m.name}</p><p class="membership-price"><strong>{m.price}</strong><span> / {m.interval}</span></p><p>Recurring monthly membership.<br />Two live virtual sessions per week.</p><p class="membership-fineprint">{m.currencyNote}</p>

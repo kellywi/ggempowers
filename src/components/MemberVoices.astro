@@ -1,0 +1,33 @@
+---
+import { memberVoices } from '../data/member-voices';
+import MemberVoiceCard from './MemberVoiceCard.astro';
+---
+<section class="wrap section-space member-voices" aria-labelledby="reviews-title">
+  <div class="section-heading">
+    <p class="eyebrow">Member voices</p>
+    <h2 id="reviews-title">In their own words.</h2>
+    <p>Experiences of somatic dance, coaching, retreats, and sound meditation with Giselle.</p>
+  </div>
+  <div class="voices-grid">{memberVoices.slice(0, 9).map((voice) => <MemberVoiceCard voice={voice} />)}</div>
+  <details class="more-voices">
+    <summary><span class="more-label">More voices & experiences</span><span class="less-label">Show fewer experiences</span></summary>
+    <div class="voices-grid">{memberVoices.slice(9).map((voice) => <MemberVoiceCard voice={voice} />)}</div>
+  </details>
+</section>
+
+<script>
+  // Keep the hero independent; only one testimonial should speak at a time.
+  const videos = document.querySelectorAll<HTMLVideoElement>('.member-voices video');
+  videos.forEach((video) => video.addEventListener('play', () => {
+    videos.forEach((other) => { if (other !== video) other.pause(); });
+  }));
+</script>
+
+<style>
+  .voices-grid { columns: 3; column-gap: 1.1rem; }
+  .more-voices > summary { margin: 1rem auto 2rem; width: fit-content; padding: .85rem 1.4rem; color: var(--burgundy); border: 1px solid var(--burgundy); border-radius: 2rem; cursor: pointer; font-size: .9rem; font-weight: 600; text-align: center; }
+  .less-label, .more-voices[open] > summary .more-label { display: none; }
+  .more-voices[open] > summary .less-label { display: inline; }
+  @media (max-width: 1000px) { .voices-grid { columns: 2; } }
+  @media (max-width: 600px) { .voices-grid { columns: 1; } }
+</style>

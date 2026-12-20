@@ -1,0 +1,39 @@
+---
+import type { MemberVoice } from '../data/member-voices';
+interface Props { voice: MemberVoice }
+const { voice } = Astro.props;
+const long = voice.kind === 'quote' && voice.quote.length > 260;
+const end = voice.kind === 'quote' ? voice.quote.lastIndexOf(' ', 240) : 0;
+---
+<figure class:list={['voice-card', { 'voice-video': voice.kind === 'video' }]}>
+  {voice.kind === 'video' ? <>
+    <video controls playsinline preload="none" poster={voice.poster} aria-label={`Video testimonial: ${voice.attribution}`}>
+      <source src={voice.src} type="video/mp4" />
+      {voice.captions && <track kind="captions" src={voice.captions} srclang="en" label="English" default />}
+      <a href={voice.src}>Watch this video testimonial</a>
+    </video>
+    <figcaption><span class="voice-format">Watch · {voice.duration}</span><strong>{voice.attribution}</strong><span>{voice.context}</span></figcaption>
+  </> : <>
+    <span class="voice-format">{long ? 'Written words · excerpt' : 'Written words'}</span>
+    <blockquote><p>{long ? `${voice.quote.slice(0, end)}…` : voice.quote}</p></blockquote>
+    {long && <details><summary>Read full feedback</summary><blockquote><p>{voice.quote}</p></blockquote></details>}
+    <figcaption><strong>{voice.attribution}</strong><span>{voice.context}</span></figcaption>
+  </>}
+</figure>
+
+<style>
+  .voice-card { display: inline-block; width: 100%; margin: 0 0 1.1rem; padding: clamp(1.2rem, 2.5vw, 1.8rem); border: 1px solid var(--line); border-radius: 1rem; background: var(--paper); break-inside: avoid; vertical-align: top; overflow: hidden; }
+  .voice-card:nth-child(3n + 2) { background: var(--rose); }
+  .voice-format { display: block; margin-bottom: 1rem; font-size: .72rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--burgundy); }
+  blockquote { margin: 0; padding: 0; border: 0; }
+  blockquote p { margin: 0; font-size: 1rem; line-height: 1.8; white-space: pre-line; overflow-wrap: anywhere; }
+  figcaption { display: grid; gap: .25rem; margin-top: 1.3rem; font-size: .8rem; line-height: 1.5; }
+  figcaption strong { font-weight: 600; color: var(--burgundy); }
+  details { margin-top: 1rem; }
+  summary { width: fit-content; cursor: pointer; font-size: .8rem; font-weight: 600; text-decoration: underline; text-underline-offset: .25em; }
+  details blockquote { margin-top: 1rem; }
+  .voice-video { padding: 0; background: var(--paper); }
+  video { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: contain; background: var(--espresso); }
+  .voice-video figcaption { margin: 0; padding: 1.2rem 1.5rem; }
+  .voice-video .voice-format { margin-bottom: .35rem; }
+</style>

@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 import assert from 'node:assert/strict';
 
 const readPage = (path) => readFileSync(new URL(`../dist/${path}`, import.meta.url), 'utf8');
@@ -24,7 +24,17 @@ for (const path of ['index.html', 'somatic-dance/membership/index.html']) {
   assert.ok(page.includes('data-plan-id="P-51006456B8406793HNJ6MDUQ"'), `${path}: use the supplied subscription plan`);
   assert.ok(!page.includes('Stripe') && !page.includes('Enrollment is not open yet.'), `${path}: remove obsolete checkout messaging`);
   assert.ok(page.includes('waiver is not applied automatically'), `${path}: disclose the manual waiver before checkout`);
+  const voices = page.slice(page.indexOf('<section class="wrap section-space member-voices'), page.indexOf('<section id="join"'));
+  assert.equal((voices.match(/<video\b/g) || []).length, 4, `${path}: all four video testimonials`);
+  assert.equal((voices.match(/<figure\b/g) || []).length, 28, `${path}: 24 unique written reviews and four videos`);
+  assert.ok(voices.includes('Read full feedback') && /More voices &(?:amp;)? experiences/.test(voices), `${path}: expandable feedback`);
+  assert.ok(!voices.includes('autoplay'), `${path}: testimonial videos must play on demand`);
+  assert.ok(!voices.includes('source-media') && !voices.includes('.jpg'), `${path}: private screenshots stay out of the page`);
+  for (const match of voices.matchAll(/(?:src|poster)="(\/(?:videos|images)\/testimonials\/[^\"]+)"/g)) {
+    const asset = statSync(new URL(`../dist${match[1]}`, import.meta.url));
+    assert.ok(asset.size > 0 && asset.size < 25 * 1024 * 1024, `${match[1]}: valid asset under Pages per-file limit`);
+  }
 }
 assert.ok(readPage('coaching/index.html').includes('id="hero-video"'), 'Preserve coaching page and video');
 assert.ok(readPage('somatic-dance/index.html').includes('href="/somatic-dance/membership/"'), 'Keep membership reachable from dance page');
-console.log('All four pages verified: homepage membership, pricing, anchors, draft metadata, and preserved coaching page.');
+console.log('All four pages verified, including mixed testimonials, local media assets, pricing, anchors, and checkout.');
