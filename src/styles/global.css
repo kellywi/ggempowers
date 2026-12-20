@@ -800,7 +800,14 @@ a:hover {
   .coaching-story { padding-top: 3rem; }
 }
 .dance-membership-link { margin-top: 1.5rem; }
+.experience-heading { font-size: 1.7rem; margin-top: 1.5rem; }
+.experience-list { padding-left: 1.25rem; line-height: 1.8; margin-bottom: 1.75rem; }
+.session-features { list-style: none; margin: 0; padding: 0; }
+.session-features li { border-bottom: 1px solid var(--line); padding: 1rem 0; line-height: 1.7; }
+.session-features li::before { content: '✓'; color: var(--gold-dark); margin-right: .75rem; }
+.sound-invitation { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.8rem; }
 .membership-inline-price strong { font: 500 2.5rem 'Cormorant Garamond', Georgia, serif; }
+.membership-offer { font-weight: 500; line-height: 1.7; }
 .membership-schedule,
 .membership-join { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem; }
 .membership-schedule { max-width: 55rem; margin-inline: auto; text-align: left; }
